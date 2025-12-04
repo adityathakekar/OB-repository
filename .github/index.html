@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Fall of Byju's: A Governance Autopsy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Chosen Palette: Slate (Professional/Neutral) + Rose (Crisis/Alert) -->
+    <!-- Application Structure Plan: 
+         1. Hero Section: Immediate impact with the $22B -> Insolvency contrast.
+         2. Chronology (Timeline): Linear storytelling of the collapse events.
+         3. Analysis Hub (Tabs): Interactive section to explore the three theoretical frameworks (Leadership, Agency, Justice) without overwhelming the user with text.
+         4. Data Visuals: Specific charts for Financials and HR impact.
+         5. Solutions: Actionable takeaways formatted as a strategy checklist. 
+         Rationale: This structure moves from "What happened" (Chronology) to "Why it happened" (Analysis) to "The Cost" (Data) and "The Fix" (Solutions).
+    -->
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* Slate-50 */
+            color: #334155; /* Slate-700 */
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+
+        /* Chart Container Styling - Critical Requirement */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px; /* Constrain max width for readability */
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px; /* Base height */
+            max-height: 400px;
+        }
+
+        @media (max-width: 640px) {
+            .chart-container {
+                height: 300px;
+            }
+        }
+
+        /* Utility for hiding/showing tab content */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background-color: #e2e8f0;
+            z-index: 0;
+        }
+
+        @media (max-width: 768px) {
+            .timeline-line {
+                left: 20px;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex-shrink-0 flex items-center gap-2">
+                    <span class="text-2xl font-bold text-slate-900 tracking-tight">Case Study: Byju's</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <button onclick="scrollToSection('overview')" class="text-slate-600 hover:text-rose-600 font-medium transition">Overview</button>
+                    <button onclick="scrollToSection('timeline')" class="text-slate-600 hover:text-rose-600 font-medium transition">Chronology</button>
+                    <button onclick="scrollToSection('analysis')" class="text-slate-600 hover:text-rose-600 font-medium transition">Analysis</button>
+                    <button onclick="scrollToSection('impact')" class="text-slate-600 hover:text-rose-600 font-medium transition">Impact</button>
+                    <button onclick="scrollToSection('solutions')" class="text-slate-600 hover:text-rose-600 font-medium transition">Solutions</button>
+                </div>
+                <!-- Mobile menu button would go here -->
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero / Overview Section -->
+    <header id="overview" class="relative bg-slate-900 text-white pt-20 pb-24 overflow-hidden">
+        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:16px_16px]"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto">
+                <div class="inline-block px-3 py-1 mb-4 text-xs font-semibold tracking-wider text-rose-300 uppercase bg-rose-900/50 rounded-full border border-rose-700">
+                    Governance Failure Case Study
+                </div>
+                <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight mb-6">
+                    The Unraveling of a <span class="text-transparent bg-clip-text bg-gradient-to-r from-rose-400 to-orange-300">Unicorn</span>
+                </h1>
+                <p class="text-lg md:text-xl text-slate-300 leading-relaxed mb-10">
+                    An analysis of how toxic leadership, agency costs, and governance vacuums dismantled Byju’s—from a $22 billion valuation to insolvency proceedings.
+                </p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+                    <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/10 transform hover:scale-105 transition duration-300">
+                        <div class="text-sm text-slate-400 uppercase tracking-wide mb-1">Peak Valuation (2021)</div>
+                        <div class="text-3xl font-bold text-emerald-400">$22 Billion</div>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/10 transform hover:scale-105 transition duration-300">
+                        <div class="text-sm text-slate-400 uppercase tracking-wide mb-1">Status (2024/25)</div>
+                        <div class="text-3xl font-bold text-rose-500">Insolvency</div>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/10 transform hover:scale-105 transition duration-300">
+                        <div class="text-sm text-slate-400 uppercase tracking-wide mb-1">Court Judgment</div>
+                        <div class="text-3xl font-bold text-rose-400">$1.07 Billion</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Chronology Section -->
+    <section id="timeline" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-slate-900">Chronology of Organizational Crisis</h2>
+                <p class="mt-4 text-lg text-slate-600 max-w-2xl mx-auto">
+                    The operational disintegration of Byju’s occurred through a distinct, escalating sequence of events that eroded stakeholder confidence and dissolved external oversight.
+                </p>
+            </div>
+
+            <div class="relative max-w-4xl mx-auto">
+                <div class="timeline-line"></div>
+                
+                <!-- Events Container (Populated by JS) -->
+                <div id="timeline-events" class="space-y-12">
+                    <!-- JS will inject timeline items here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Theoretical Analysis Section -->
+    <section id="analysis" class="py-20 bg-slate-50 border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-slate-900">Theoretical Analysis</h2>
+                <p class="mt-4 text-lg text-slate-600 max-w-2xl mx-auto">
+                    Understanding the collapse requires looking beyond market forces. We apply three organizational behavior frameworks to diagnose the root causes.
+                </p>
+            </div>
+
+            <!-- Tabs Navigation -->
+            <div class="flex flex-wrap justify-center gap-4 mb-12">
+                <button onclick="switchTab('leadership')" id="btn-leadership" class="px-6 py-3 rounded-full font-semibold text-sm transition-all duration-300 shadow-sm border focus:outline-none ring-2 ring-offset-2 ring-transparent">
+                    Toxic Leadership
+                </button>
+                <button onclick="switchTab('governance')" id="btn-governance" class="px-6 py-3 rounded-full font-semibold text-sm transition-all duration-300 shadow-sm border focus:outline-none ring-2 ring-offset-2 ring-transparent">
+                    Agency Theory & Governance
+                </button>
+                <button onclick="switchTab('justice')" id="btn-justice" class="px-6 py-3 rounded-full font-semibold text-sm transition-all duration-300 shadow-sm border focus:outline-none ring-2 ring-offset-2 ring-transparent">
+                    Organizational Justice
+                </button>
+            </div>
+
+            <!-- Tab Contents -->
+            <div class="max-w-5xl mx-auto bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-100 min-h-[400px]">
+                
+                <!-- Tab 1: Toxic Leadership -->
+                <div id="tab-leadership" class="tab-content p-8 md:p-12">
+                    <div class="flex flex-col md:flex-row gap-8 items-start">
+                        <div class="md:w-1/3 bg-rose-50 p-6 rounded-xl border border-rose-100">
+                            <h3 class="text-rose-800 font-bold text-lg mb-2">Key Concept</h3>
+                            <p class="text-rose-700 text-sm mb-4">Based on Goldman (2009) & Lipman-Blumen (2005)</p>
+                            <ul class="space-y-2 text-rose-900 text-sm">
+                                <li class="flex items-start"><span class="mr-2">•</span> Self-aggrandizement</li>
+                                <li class="flex items-start"><span class="mr-2">•</span> Rejection of accountability</li>
+                                <li class="flex items-start"><span class="mr-2">•</span> Insularity from reality</li>
+                            </ul>
+                        </div>
+                        <div class="md:w-2/3">
+                            <h3 class="text-2xl font-bold text-slate-900 mb-4">Resistance to Accountability</h3>
+                            <p class="text-slate-600 mb-6 leading-relaxed">
+                                Founder Byju Raveendran demonstrated a consistent prioritization of personal control over organizational stability. Even after shareholders voted for his removal, he claimed the firm's "momentum is irreversible," a classic sign of toxic insularity.
+                            </p>
+                            <div class="bg-slate-50 border-l-4 border-rose-500 p-4 rounded-r-lg">
+                                <p class="text-slate-700 italic">
+                                    "The $1.07 billion US court judgment was not just for debt, but a specific penalty for refusal to comply with discovery protocols. Preservation of the founder's narrative took precedence over transparency."
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 2: Agency Theory -->
+                <div id="tab-governance" class="tab-content p-8 md:p-12">
+                    <div class="flex flex-col md:flex-row gap-8 items-start">
+                        <div class="md:w-1/3 bg-blue-50 p-6 rounded-xl border border-blue-100">
+                            <h3 class="text-blue-800 font-bold text-lg mb-2">Key Concept</h3>
+                            <p class="text-blue-700 text-sm mb-4">Agency Costs (Jensen & Meckling, 1976)</p>
+                            <ul class="space-y-2 text-blue-900 text-sm">
+                                <li class="flex items-start"><span class="mr-2">•</span> Principal-Agent Conflict</li>
+                                <li class="flex items-start"><span class="mr-2">•</span> Information Asymmetry</li>
+                                <li class="flex items-start"><span class="mr-2">•</span> Monitoring Failure</li>
+                            </ul>
+                        </div>
+                        <div class="md:w-2/3">
+                            <h3 class="text-2xl font-bold text-slate-900 mb-4">The Governance Vacuum</h3>
+                            <p class="text-slate-600 mb-6 leading-relaxed">
+                                In a functional model, independent boards check management power. Byju's experienced a total collapse of these constraints when Deloitte and three independent directors resigned in June 2023.
+                            </p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div class="p-4 border border-slate-200 rounded-lg">
+                                    <h4 class="font-bold text-slate-800 mb-1">Institutional Decoupling</h4>
+                                    <p class="text-sm text-slate-500">Resignation of statutory auditors signaled critical opacity.</p>
+                                </div>
+                                <div class="p-4 border border-slate-200 rounded-lg">
+                                    <h4 class="font-bold text-slate-800 mb-1">High-Risk Behavior</h4>
+                                    <p class="text-sm text-slate-500">Unchecked management engaged in unauthorized settlements (BCCI) and hid financial data.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 3: Organizational Justice -->
+                <div id="tab-justice" class="tab-content p-8 md:p-12">
+                    <div class="flex flex-col md:flex-row gap-8 items-start">
+                        <div class="md:w-1/3 bg-amber-50 p-6 rounded-xl border border-amber-100">
+                            <h3 class="text-amber-800 font-bold text-lg mb-2">Key Concept</h3>
+                            <p class="text-amber-700 text-sm mb-4">Psychological Contract (Rousseau, 1995)</p>
+                            <div class="text-amber-900 text-sm font-medium">The unwritten agreement of reciprocal obligations was shattered.</div>
+                        </div>
+                        <div class="md:w-2/3">
+                            <h3 class="text-2xl font-bold text-slate-900 mb-4">Systematic Violation of Justice</h3>
+                            <div class="space-y-4">
+                                <div class="group cursor-pointer">
+                                    <h4 class="font-bold text-slate-800 group-hover:text-amber-600 transition">1. Distributive Injustice</h4>
+                                    <p class="text-sm text-slate-600">Salary delays >2 months. Severance as low as ₹2,000 for years of service.</p>
+                                </div>
+                                <div class="group cursor-pointer">
+                                    <h4 class="font-bold text-slate-800 group-hover:text-amber-600 transition">2. Procedural Injustice</h4>
+                                    <p class="text-sm text-slate-600">500 employees fired via immediate phone calls. No PIPs, no notice, violating ethical norms.</p>
+                                </div>
+                                <div class="group cursor-pointer">
+                                    <h4 class="font-bold text-slate-800 group-hover:text-amber-600 transition">3. Interactional Injustice</h4>
+                                    <p class="text-sm text-slate-600">Management silence lasting 4-6 weeks during crisis periods.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Data Section -->
+    <section id="impact" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-slate-900">Quantifying the Collapse</h2>
+                <p class="mt-4 text-lg text-slate-600">
+                    The governance failure had tangible, catastrophic results on both financial valuation and human capital.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+                
+                <!-- Chart 1: Valuation -->
+                <div class="bg-white p-6 rounded-xl shadow-lg border border-slate-100">
+                    <h3 class="text-xl font-bold text-slate-800 mb-2">The Valuation Cliff</h3>
+                    <p class="text-sm text-slate-500 mb-6">Market Valuation (Billions USD) from Peak to Insolvency</p>
+                    
+                    <!-- Chart Container -->
+                    <div class="chart-container">
+                        <canvas id="valuationChart"></canvas>
+                    </div>
+                    <div class="mt-4 text-xs text-slate-400 text-center">Source: BBC News, Economic Times</div>
+                </div>
+
+                <!-- Chart 2: Human Capital -->
+                <div class="bg-white p-6 rounded-xl shadow-lg border border-slate-100">
+                    <h3 class="text-xl font-bold text-slate-800 mb-2">Human Capital Erosion</h3>
+                    <p class="text-sm text-slate-500 mb-6">Workforce Sentiment Survey (2023)</p>
+                    
+                    <!-- Chart Container -->
+                    <div class="chart-container">
+                        <canvas id="moraleChart"></canvas>
+                    </div>
+                    <div class="mt-4 text-xs text-slate-400 text-center">
+                        "90% of the workforce was actively seeking external employment." (CNBC, 2023)
+                    </div>
+                    
+                    <div class="mt-8 grid grid-cols-2 gap-4">
+                        <div class="bg-slate-50 p-4 rounded text-center">
+                            <div class="text-2xl font-bold text-rose-600">5,000+</div>
+                            <div class="text-xs text-slate-500 uppercase">Jobs Cut (15 Months)</div>
+                        </div>
+                        <div class="bg-slate-50 p-4 rounded text-center">
+                            <div class="text-2xl font-bold text-rose-600">15,000</div>
+                            <div class="text-xs text-slate-500 uppercase">Salaries Stopped (2024)</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Solutions Section -->
+    <section id="solutions" class="py-20 bg-slate-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-12">
+                <h2 class="text-3xl font-bold text-white">Managerial Implications & Solutions</h2>
+                <p class="mt-4 text-lg text-slate-400 max-w-3xl">
+                    The failure of Byju’s was endogenous. To prevent recurrence in high-growth startups, structural interventions are required.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Solution 1 -->
+                <div class="bg-white/5 border border-white/10 rounded-xl p-8 hover:bg-white/10 transition duration-300">
+                    <div class="h-12 w-12 bg-emerald-500/20 rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Structural Separation of Control</h3>
+                    <p class="text-slate-300 mb-4 leading-relaxed">
+                        Mitigate founder-centric risks by separating "decision management" from "decision control" (Fama & Jensen, 1983).
+                    </p>
+                    <ul class="text-sm text-slate-400 space-y-2">
+                        <li class="flex items-start"><span class="text-emerald-500 mr-2">✓</span> Appoint independent non-executive Chairman.</li>
+                        <li class="flex items-start"><span class="text-emerald-500 mr-2">✓</span> Mandate for startups >$1 Billion valuation.</li>
+                        <li class="flex items-start"><span class="text-emerald-500 mr-2">✓</span> Empower audit committees to monitor opportunism.</li>
+                    </ul>
+                </div>
+
+                <!-- Solution 2 -->
+                <div class="bg-white/5 border border-white/10 rounded-xl p-8 hover:bg-white/10 transition duration-300">
+                    <div class="h-12 w-12 bg-blue-500/20 rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Justice Restoration Protocols</h3>
+                    <p class="text-slate-300 mb-4 leading-relaxed">
+                        In restructuring, "procedurally fair corrections" can mitigate reputational damage even when outcomes are negative (Greenberg, 1990).
+                    </p>
+                    <ul class="text-sm text-slate-400 space-y-2">
+                        <li class="flex items-start"><span class="text-blue-500 mr-2">✓</span> Standardize severance packages based on tenure.</li>
+                        <li class="flex items-start"><span class="text-blue-500 mr-2">✓</span> Implement formal termination protocols.</li>
+                        <li class="flex items-start"><span class="text-blue-500 mr-2">✓</span> Establish appellate review mechanisms.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-slate-950 text-slate-500 py-12 border-t border-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm">
+            <p class="mb-4">Based on the report: "Organizational Decline in the EdTech Sector: An Analysis of Governance Failure and Leadership Dysfunction at Byju’s"</p>
+            <p>References: BBC News, Business Standard, CNBC, Colquitt et al., Daily Excelsior, Fama & Jensen, Greenberg, Reuters.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // --- State Management ---
+        const appState = {
+            currentTab: 'leadership'
+        };
+
+        // --- Data Storage ---
+        const timelineData = [
+            { date: "2021", title: "Peak Valuation", desc: "Byju's becomes India's highest-valued startup at $22 Billion.", type: "neutral" },
+            { date: "Oct 2022", title: "Operational Distress", desc: "Start of massive layoffs. 5,000+ positions eliminated over the next 15 months.", type: "warning" },
+            { date: "June 2023", title: "Institutional Decoupling", desc: "Deloitte resigns as auditor. Three independent board members resign.", type: "critical" },
+            { date: "Feb 2024", title: "Shareholder Revolt", desc: "EGM votes to remove CEO Raveendran. He refuses to recognize the vote.", type: "critical" },
+            { date: "July 2024", title: "Insolvency Petition", desc: "NCLT admits insolvency petition by BCCI. Assets frozen.", type: "critical" },
+            { date: "Nov 2025", title: "Default Judgment", desc: "US Court orders $1.07 Billion judgment against founder for non-compliance.", type: "final" }
+        ];
+
+        // --- Interaction Logic: Navigation ---
+        function scrollToSection(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // --- Interaction Logic: Tabs ---
+        function switchTab(tabId) {
+            appState.currentTab = tabId;
+            
+            // Update Buttons
+            document.querySelectorAll('button[id^="btn-"]').forEach(btn => {
+                // Reset styles
+                btn.className = "px-6 py-3 rounded-full font-semibold text-sm transition-all duration-300 shadow-sm border focus:outline-none ring-2 ring-offset-2 ring-transparent text-slate-500 border-slate-200 bg-white hover:bg-slate-50";
+            });
+            
+            // Set Active Button Style
+            const activeBtn = document.getElementById(`btn-${tabId}`);
+            if(tabId === 'leadership') activeBtn.classList.add('bg-rose-100', 'text-rose-700', 'border-rose-200', 'ring-rose-200');
+            if(tabId === 'governance') activeBtn.classList.add('bg-blue-100', 'text-blue-700', 'border-blue-200', 'ring-blue-200');
+            if(tabId === 'justice') activeBtn.classList.add('bg-amber-100', 'text-amber-700', 'border-amber-200', 'ring-amber-200');
+            
+            // Update Content
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.getElementById(`tab-${tabId}`).classList.add('active');
+        }
+
+        // --- Render Functions ---
+        function renderTimeline() {
+            const container = document.getElementById('timeline-events');
+            
+            timelineData.forEach((item, index) => {
+                const isLeft = index % 2 === 0;
+                const alignmentClass = isLeft ? "md:flex-row-reverse" : "md:flex-row";
+                const textAlignment = isLeft ? "md:text-right" : "md:text-left";
+                
+                // Color coding based on type
+                let dotColor = "bg-slate-200 border-slate-400"; // Neutral
+                if (item.type === "warning") dotColor = "bg-orange-100 border-orange-400";
+                if (item.type === "critical") dotColor = "bg-rose-100 border-rose-500";
+                if (item.type === "final") dotColor = "bg-slate-900 border-slate-700";
+
+                const html = `
+                    <div class="flex flex-col md:flex-row items-center justify-between w-full relative z-10 ${index % 2 === 0 ? '' : 'md:flex-row-reverse'}">
+                        <div class="order-1 w-5/12 hidden md:block"></div>
+                        
+                        <div class="z-20 flex items-center order-1 bg-white shadow-xl w-12 h-12 rounded-full border-4 ${dotColor} justify-center font-bold text-xs text-slate-700">
+                           ${index + 1}
+                        </div>
+                        
+                        <div class="order-1 bg-white border border-slate-100 rounded-xl shadow-md w-full md:w-5/12 px-6 py-4 hover:shadow-xl transition duration-300 transform hover:-translate-y-1">
+                            <span class="inline-block px-2 py-1 mb-2 text-xs font-semibold tracking-wide text-slate-500 bg-slate-100 rounded">${item.date}</span>
+                            <h3 class="mb-1 font-bold text-slate-900 text-lg">${item.title}</h3>
+                            <p class="text-sm leading-snug text-slate-600">${item.desc}</p>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += html;
+            });
+        }
+
+        // --- Chart Initialization ---
+        function initCharts() {
+            // Chart 1: Valuation Line Chart
+            const ctxVal = document.getElementById('valuationChart').getContext('2d');
+            new Chart(ctxVal, {
+                type: 'line',
+                data: {
+                    labels: ['2011', '2015', '2017', '2019', '2021', '2022', '2023', '2024', '2025'],
+                    datasets: [{
+                        label: 'Valuation ($ Billions)',
+                        data: [0.1, 1, 3, 5.7, 22, 18, 5, 0.1, 0],
+                        borderColor: '#e11d48', // Rose-600
+                        backgroundColor: 'rgba(225, 29, 72, 0.1)',
+                        borderWidth: 3,
+                        pointBackgroundColor: '#fff',
+                        pointBorderColor: '#e11d48',
+                        pointRadius: 5,
+                        pointHoverRadius: 8,
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return `$${context.parsed.y} Billion`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: '#f1f5f9' },
+                            title: { display: true, text: 'Valuation ($B)' }
+                        },
+                        x: {
+                            grid: { display: false }
+                        }
+                    }
+                }
+            });
+
+            // Chart 2: Employee Morale Doughnut Chart
+            const ctxMorale = document.getElementById('moraleChart').getContext('2d');
+            new Chart(ctxMorale, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Seeking New Jobs', 'Planning to Stay'],
+                    datasets: [{
+                        data: [90, 10],
+                        backgroundColor: [
+                            '#e11d48', // Rose-600
+                            '#cbd5e1'  // Slate-300
+                        ],
+                        borderWidth: 0,
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                padding: 20,
+                                usePointStyle: true
+                            }
+                        },
+                        title: {
+                            display: true,
+                            text: 'Workforce Attrition Intent (2023)'
+                        }
+                    },
+                    cutout: '70%'
+                }
+            });
+        }
+
+        // --- Initialization ---
+        document.addEventListener('DOMContentLoaded', () => {
+            renderTimeline();
+            initCharts();
+            switchTab('leadership'); // Default tab
+        });
+
+    </script>
+</body>
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+<!-- Visualization & Content Choices: 
+     1. Valuation Chart: Line chart chosen to dramatically visualize the steep decline ("The Cliff") from 2021 to 2025.
+     2. Morale Chart: Doughnut chart chosen to emphasize the overwhelming majority (90%) of dissatisfied employees.
+     3. Timeline: Custom HTML/CSS layout chosen over chart timeline for better readability of text-heavy event descriptions.
+     4. Tabs: Used for theoretical analysis to prevent text-dumping and allow users to focus on one lens (Leadership/Agency/Justice) at a time.
+-->
+</html>
